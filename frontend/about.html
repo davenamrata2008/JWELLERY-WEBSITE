@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Luxury Jewelry Store</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts for Premium Look -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Raleway', sans-serif;
+      color: #333;
+      background: #fff;
+    }
+   /* ===== Header / Navbar ===== */
+    header{
+      position:sticky; top:0; z-index:1000; width:100%;
+      background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.7));
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(0,0,0,0.06);
+    }
+
+    nav ul {
+      list-style: none;
+      
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: gold;
+    }
+
+    /* Hero */
+    .about-hero {
+      background: url('img/a1.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+      font-family: 'Playfair Display', serif;
+      position: relative;
+    }
+
+    .about-hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .about-hero h1 {
+      position: relative;
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    .about-hero p {
+      position: relative;
+      font-size: 1.2rem;
+      margin-top: 15px;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 15%;
+    }
+
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #1e1e1e;
+      text-align: center;
+    }
+
+    section p {
+      line-height: 1.7;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    /* Team Section */
+    .team {
+      background: #fafafa;
+    }
+
+    .team-grid {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .team-member {
+      background: #fff;
+      border-radius: 20px;
+      padding: 25px;
+      width: 380px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      border-color: gold;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .team-member img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      transition: transform 0.4s ease;
+    }
+
+    .team-member img:hover {
+      transform: scale(1.05);
+    }
+
+    .team-member h3 {
+      font-size: 1.6rem;
+      color: #222;
+      font-weight: 600;
+    }
+
+    .team-member p {
+      color: #666;
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e1e1e;
+      color: #ddd;
+      padding: 40px 10%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: gold;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-nav ul,
+    .footer-info ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-nav li,
+    .footer-info li {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav container">
+
+    <div class="logo">LuxuryJewels</div>
+
+    <nav>
+      <ul>
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+
+    <div class="hamburger">
+      <i class="ri-menu-line"></i>
+    </div>
+
+  </div>
+</header>
+FOOTER
+
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <h1>About Us</h1>
+    <p>Timeless craftsmanship, exquisite designs, and the elegance you deserve.</p>
+  </section>
+
+  <!-- Our Story -->
+  <section class="our-story">
+    <h2>Our Story</h2>
+    <p>Founded in 2005, LuxuryJewels has been at the forefront of fine jewelry craftsmanship...</p>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="mission-vision">
+    <h2>Our Mission & Vision</h2>
+    <p><strong>Our Mission:</strong> To create exquisite, handcrafted jewelry...</p>
+    <p><strong>Our Vision:</strong> To be a global leader in fine jewelry...</p>
+  </section>
+
+  <!-- Commitment -->
+  <section class="commitment">
+    <h2>Our Commitment to Quality</h2>
+    <p>At LuxuryJewels, quality is our top priority...</p>
+  </section>
+
+  <!-- Sustainability -->
+  <section class="sustainability">
+    <h2>Sustainability & Ethical Sourcing</h2>
+    <p>We believe in responsible luxury...</p>
+  </section>
+
+  <!-- Meet Our Team -->
+  <section class="team">
+    <h2>Meet Our Designers</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="img/mahin2.jfif" alt="Designer">
+        <h3>Mahin Radhanpuri</h3>
+        <p>Head Designer - Specializes in luxury bridal jewelry.</p>
+      </div>
+      <div class="team-member">
+        <img src="img/nilu2.jfif" alt="Designer">
+        <h3>Namrata Dave</h3>
+        <p>Jewelry Craftsman - Expert in traditional handcrafting techniques.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="cart.html">🛒</a></li>
+      </ul>
+    </div>
+    <div class="footer-info">
+      <ul>
+        <li>Email: <a href="mailto:support@luxuryjewels.com">support@luxuryjewels.com</a></li>
+        <li>Certified by: ISO 9001:2015</li>
+        <li>Authentic Jewelry Certification</li>
+        <li>Luxury Brand Approval</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

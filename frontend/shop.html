@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxuryJewels - Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fafafa;
+      color: #222;
+    }
+
+    header {
+      background: #111;
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h2 {
+      color: var(--gold, #c7a54b);
+      font-size: 24px;
+      margin: 0;
+    }
+    nav a {
+      color: #fff;
+      margin-left: 24px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color .3s;
+    }
+    nav a:hover {
+      color: var(--gold, #c7a54b);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 65vh;
+      overflow: hidden;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+    }
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      margin: 0 0 10px;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Shop Grid */
+    .products {
+      padding: 60px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,.08);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 40px rgba(0,0,0,.12);
+    }
+    .product-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 20px;
+      text-align: center;
+    }
+    .product-info h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+    .product-info p {
+      font-size: 14px;
+      color: #555;
+      margin: 0 0 12px;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 600;
+      color: #c7a54b;
+    }
+    .btn {
+      margin-top: 14px;
+      display: inline-block;
+      padding: 10px 20px;
+      background: #c7a54b;
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background .3s;
+    }
+    .btn:hover {
+      background: #b08e3e;
+    }
+
+    footer {
+      background: #111;
+      color: #ddd;
+      text-align: center;
+      padding: 22px;
+      margin-top: 50px;
+    }
+	.shop-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.product-card h3 {
+  margin: 12px 0 5px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.price {
+  display: block;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #b8860b;
+  margin-bottom: 10px;
+}
+
+.add-to-cart {
+  background: #b8860b;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-to-cart:hover {
+  background: #d4a017;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h2>LuxuryJewels</h2>
+    <nav>
+      <a href="homepage.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">🛒</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="img/b1.jpg" alt="Hero Jewelry">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Our Premium Collection</h1>
+      <p>Discover timeless pieces crafted with precision and passion, only for you.</p>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <section class="shop-container">
+  <!-- Diamond Necklace -->
+  <div class="product-card">
+    <img src="img/s1.avif" alt="Diamond Necklace">
+    <h3>Diamond Necklace</h3>
+    <p>Elegant diamond necklace for special occasions.</p>
+    <span class="price">₹95,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Gold Earrings -->
+  <div class="product-card">
+    <img src="img/s2.avif" alt="Gold Earrings">
+    <h3>Gold Earrings</h3>
+    <p>Traditional handcrafted gold earrings.</p>
+    <span class="price">₹75,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Platinum Ring -->
+  <div class="product-card">
+    <img src="img/s3.avif" alt="Platinum Ring">
+    <h3>Platinum Ring</h3>
+    <p>Elegant platinum ring with diamond stones.</p>
+    <span class="price">₹62,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Gold Bangles -->
+  <div class="product-card">
+    <img src="img/s4.avif" alt="Gold Bangles">
+    <h3>Gold Bangles</h3>
+    <p>Beautifully designed 22K gold bangles.</p>
+    <span class="price">₹80,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Diamond Bracelet -->
+  <div class="product-card">
+    <img src="img/s5.avif" alt="Diamond Bracelet">
+    <h3>Diamond Bracelet</h3>
+    <p>Stylish bracelet with pure diamonds.</p>
+    <span class="price">₹78,500</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Emerald Pendant -->
+  <div class="product-card">
+    <img src="img/s6.avif" alt="Emerald Pendant">
+    <h3>Emerald Pendant</h3>
+    <p>Luxury emerald pendant with gold chain.</p>
+    <span class="price">₹86,500</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Ruby Ring -->
+  <div class="product-card">
+    <img src="img/s7.avif" alt="Ruby Ring">
+    <h3>Ruby Ring</h3>
+    <p>Elegant ruby ring in 18K gold.</p>
+    <span class="price">₹90,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Silver Earrings -->
+  <div class="product-card">
+    <img src="img/s8.avif" alt="Silver Earrings">
+    <h3>Silver Earrings</h3>
+    <p>Modern silver earrings with crystal design.</p>
+    <span class="price">₹76,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Rose Gold Bangle -->
+  <div class="product-card">
+    <img src="img/s9.avif" alt="Rose Gold Bangle">
+    <h3>Rose Gold Bangle</h3>
+    <p>Stylish rose gold bangle with a smooth finish.</p>
+    <span class="price">₹93,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Sapphire Bracelet -->
+  <div class="product-card">
+    <img src="img/s10.avif" alt="Sapphire Bracelet">
+    <h3>Sapphire Bracelet</h3>
+    <p>Exclusive sapphire bracelet for elegant looks.</p>
+    <span class="price">₹64,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Pearl Necklace -->
+  <div class="product-card">
+    <img src="img/s11.avif" alt="Pearl Necklace">
+    <h3>Pearl Necklace</h3>
+    <p>Classic pearl necklace for a timeless beauty.</p>
+    <span class="price">₹46,500</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+
+  <!-- Diamond Ring -->
+  <div class="product-card">
+    <img src="img/s12.avif" alt="Diamond Ring">
+    <h3>Diamond Ring</h3>
+    <p>Perfectly cut diamond ring in white gold.</p>
+    <span class="price">₹67,000</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+    © 2025 LuxuryJewels. All Rights Reserved.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

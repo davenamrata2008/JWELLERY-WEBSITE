@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - LuxuryJewels</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* General Reset */
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f5f5f7;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #111, #444);
+      color: white;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: gold;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #fff;
+      margin-left: 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: gold;
+    }
+
+    /* Cart Container */
+    .cart-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-in;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    table thead {
+      background: #111;
+      color: #fff;
+    }
+
+    table th, table td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    table img {
+      width: 80px;
+      height: auto;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    table img:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="number"] {
+      padding: 6px;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      width: 60px;
+      text-align: center;
+    }
+
+    /* Cart Summary */
+    .cart-summary {
+      text-align: right;
+      padding: 20px;
+      border-top: 2px solid #eee;
+    }
+
+    .cart-summary h2 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #111;
+    }
+
+    .checkout-btn {
+      padding: 12px 25px;
+      background: linear-gradient(90deg, gold, darkorange);
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .checkout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #aaa;
+      padding: 30px 20px;
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .footer-nav ul,
+    .footer-info ul {
+      list-style: none;
+    }
+
+    .footer-nav ul li,
+    .footer-info ul li {
+      margin: 8px 0;
+    }
+
+    .footer-nav ul li a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-nav ul li a:hover {
+      color: gold;
+    }
+
+    .footer-info p {
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Your Shopping Cart</h1>
+    <div class="logo">LuxuryJewels</div>
+    <nav>
+      <ul>
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="cart.html">🛒</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="cart-container">
+    <table>
+      <thead>
+        <tr>
+          <th><input id="selectAll" type="checkbox" aria-label="Select all products"> Select</th>
+          <th>Product</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cartItems">
+        <tr>
+          <td><img src="img/s6.avif" alt="Diamond Necklace"></td>
+          <td>Diamond Necklace</td>
+          <td>₹95,000</td>
+          <td><input type="number" value="1" min="1"></td>
+          <td>₹95,000</td>
+        </tr>
+
+        <tr>
+          <td><img src="img/s2.avif" alt="Gold Earrings"></td>
+          <td>Gold Earrings</td>
+          <td>₹75,000</td>
+          <td><input type="number" value="1" min="1"></td>
+          <td>₹75,000</td>
+        </tr>
+
+        <tr>
+          <td><img src="img/s3.avif" alt="Platinum Ring"></td>
+          <td>Platinum Ring</td>
+          <td>₹62,000</td>
+          <td><input type="number" value="1" min="1"></td>
+          <td>₹62,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <h2>Total: ₹232,000</h2>
+      <button class="checkout-btn" id="checkoutButton">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <section class="checkout-panel" id="checkoutPanel" hidden>
+    <h2>Checkout</h2><p id="checkoutCustomer"></p>
+    <table class="checkout-items" id="checkoutItems"><thead><tr><th>Product</th><th>Name</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr></thead><tbody></tbody></table>
+    <h3>Choose Payment Method</h3><div class="payment-options"><label><input type="radio" name="paymentMethod" value="Cash on Delivery"> Cash on Delivery</label><label><input type="radio" name="paymentMethod" value="UPI"> UPI</label><label><input type="radio" name="paymentMethod" value="Credit/Debit Card"> Credit/Debit Card</label></div><button class="checkout-btn" id="placeOrderButton">Confirm Order</button>
+  </section>
+  <section class="invoice" id="invoice" hidden></section>
+  <footer>
+    <p>&copy; 2025 LuxuryJewels. All Rights Reserved.</p>
+    <div class="footer-container">
+      <div class="footer-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="cart.html">🛒</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-info">
+        <ul>
+          <li><p>Email: <a href="mailto:support@luxuryjewels.com">support@luxuryjewels.com</a></p></li>
+          <li><p>Certified by: ISO 9001:2015</p></li>
+          <li><p>Authentic Jewelry Certification</p></li>
+          <li><p>Luxury Brand Approval</p></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

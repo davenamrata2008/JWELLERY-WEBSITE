@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxuryJewels — Atelier Admin Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <!-- Global Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Admin Authentication Gate -->
+  <main id="authView" class="auth-view">
+    <section class="auth-card">
+      <div class="auth-showcase">
+        <div class="brand-mark">
+          <span class="brand-crest"><i class="ri-vip-diamond-line"></i></span>
+          <div>
+            <span class="brand-name">LuxuryJewels</span>
+            <span class="brand-sub">Atelier Management</span>
+          </div>
+        </div>
+        <div class="auth-copy">
+          <span class="eyebrow">Fine Jewellery Back-Office</span>
+          <h1>Crafted control over every piece, order &amp; client.</h1>
+          <p>Sign in with your administrator credentials to manage collections, monitor live sales analytics, and orchestrate order fulfillment in real time.</p>
+        </div>
+        <div class="auth-highlights">
+          <div class="auth-pill"><i class="ri-shield-keyhole-line"></i> Session-protected Admin Access</div>
+          <div class="auth-pill"><i class="ri-database-2-line"></i> Synchronized with <code>jewellery_db</code></div>
+        </div>
+      </div>
+
+      <div class="auth-form-pane">
+        <div class="auth-form-head">
+          <h2>Administrator Sign In</h2>
+          <p>Authorized store personnel only.</p>
+        </div>
+        <form id="adminLoginForm" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="adminLoginEmail">Admin Email</label>
+            <div class="input-icon-wrap">
+              <i class="ri-mail-line"></i>
+              <input type="email" id="adminLoginEmail" placeholder="admin@luxuryjewels.com" autocomplete="username" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="adminLoginPassword">Password</label>
+            <div class="input-icon-wrap">
+              <i class="ri-lock-2-line"></i>
+              <input type="password" id="adminLoginPassword" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" id="toggleLoginPwd" class="icon-toggle" aria-label="Show or hide password">
+                <i class="ri-eye-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="authErrorBox" class="inline-alert error" hidden></div>
+
+          <button type="submit" id="adminLoginBtn" class="btn btn-primary btn-block">
+            <i class="ri-login-circle-line"></i>
+            <span>Access Atelier Studio</span>
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <a href="/homepage.html" class="store-return-link">
+            <i class="ri-arrow-left-line"></i> Return to Customer Storefront
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Authenticated Admin Workspace -->
+  <div id="appShell" class="app-shell" hidden>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-mark">
+          <span class="brand-crest"><i class="ri-vip-diamond-line"></i></span>
+          <div>
+            <span class="brand-name">LuxuryJewels</span>
+            <span class="brand-sub">Admin Studio</span>
+          </div>
+        </a>
+        <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close menu">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-group-label">Overview</span>
+          <button type="button" class="nav-item active" data-section="dashboard">
+            <i class="ri-dashboard-horizontal-line"></i>
+            <span>Dashboard</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Catalog &amp; Fulfillment</span>
+          <button type="button" class="nav-item" data-section="products">
+            <i class="ri-sparkling-2-line"></i>
+            <span>Products</span>
+          </button>
+          <button type="button" class="nav-item" data-section="categories">
+            <i class="ri-shapes-line"></i>
+            <span>Categories</span>
+          </button>
+          <button type="button" class="nav-item" data-section="inventory">
+            <i class="ri-archive-stack-line"></i>
+            <span>Inventory</span>
+            <span id="navLowStockBadge" class="nav-badge" hidden>0</span>
+          </button>
+          <button type="button" class="nav-item" data-section="orders">
+            <i class="ri-shopping-bag-3-line"></i>
+            <span>Orders</span>
+            <span id="navPendingOrderBadge" class="nav-badge" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Clientele</span>
+          <button type="button" class="nav-item" data-section="customers">
+            <i class="ri-group-line"></i>
+            <span>Customers</span>
+          </button>
+          <button type="button" class="nav-item" data-section="messages">
+            <i class="ri-chat-3-line"></i>
+            <span>Contact Messages</span>
+            <span id="navUnreadMsgBadge" class="nav-badge" hidden>0</span>
+          </button>
+          <button type="button" class="nav-item" data-section="subscribers">
+            <i class="ri-mail-send-line"></i>
+            <span>Newsletter</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Administration</span>
+          <button type="button" class="nav-item" data-section="profile">
+            <i class="ri-user-settings-line"></i>
+            <span>Admin Profile</span>
+          </button>
+          <a href="/homepage.html" target="_blank" rel="noopener" class="nav-item">
+            <i class="ri-external-link-line"></i>
+            <span>View Storefront</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebarLogoutBtn" class="btn btn-outline btn-block">
+          <i class="ri-logout-box-r-line"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open menu">
+            <i class="ri-menu-2-line"></i>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <p id="pageSubtitle" class="page-subtitle">Live boutique revenue, order flow &amp; collection insights</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <i class="ri-search-line"></i>
+            <input type="search" id="globalQuickSearch" placeholder="Jump to product or order..." />
+          </div>
+
+          <div class="dropdown-wrap">
+            <button type="button" id="notifBellBtn" class="icon-btn has-indicator" aria-label="Notifications">
+              <i class="ri-notification-3-line"></i>
+              <span id="notifDot" class="notif-dot" hidden></span>
+            </button>
+            <div id="notifDropdown" class="dropdown-menu notif-dropdown" hidden>
+              <div class="dropdown-head">
+                <strong>Atelier Alerts</strong>
+                <span id="notifTotalLabel" class="muted-text">Live status</span>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <button type="button" id="profileMenuBtn" class="profile-chip">
+              <span id="topAdminInitials" class="avatar-circle">MA</span>
+              <span class="profile-meta">
+                <strong id="topAdminName">Mahin Admin</strong>
+                <small id="topAdminRole">Store Administrator</small>
+              </span>
+              <i class="ri-arrow-down-s-line"></i>
+            </button>
+            <div id="profileDropdown" class="dropdown-menu profile-dropdown" hidden>
+              <button type="button" class="dropdown-link" data-jump-section="profile">
+                <i class="ri-user-settings-line"></i> Admin Profile
+              </button>
+              <a href="/homepage.html" target="_blank" rel="noopener" class="dropdown-link">
+                <i class="ri-store-2-line"></i> Open Storefront
+              </a>
+              <div class="dropdown-divider"></div>
+              <button type="button" id="topLogoutBtn" class="dropdown-link danger">
+                <i class="ri-logout-box-r-line"></i> Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Section Viewport -->
+      <main id="contentViewport" class="content-viewport">
+        <!-- SECTION: DASHBOARD -->
+        <section id="section-dashboard" class="admin-section active">
+          <div class="welcome-banner card">
+            <div class="welcome-copy">
+              <span class="eyebrow">Atelier Overview</span>
+              <h2 id="welcomeHeading">Welcome back</h2>
+              <p id="welcomeDateText">Real-time store metrics synchronized directly with MySQL.</p>
+            </div>
+            <div class="welcome-actions">
+              <button type="button" class="btn btn-outline" data-jump-section="orders">
+                <i class="ri-shopping-bag-3-line"></i> Review Orders
+              </button>
+              <button type="button" class="btn btn-primary" id="dashAddProductBtn">
+                <i class="ri-add-line"></i> Add Jewellery Piece
+              </button>
+            </div>
+          </div>
+
+          <div id="kpiGrid" class="kpi-grid"></div>
+
+          <div class="charts-grid">
+            <article class="card chart-card chart-wide">
+              <div class="card-head">
+                <div>
+                  <h3>Monthly Sales Analytics</h3>
+                  <p class="muted-text">Order revenue &amp; volume trend from <code>orders</code></p>
+                </div>
+                <span class="pill-tag" id="salesPeriodTag">Live Data</span>
+              </div>
+              <div class="chart-stage">
+                <canvas id="monthlySalesCanvas"></canvas>
+                <div id="monthlySalesFallback" class="svg-chart-fallback" hidden></div>
+              </div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3>Order Fulfillment</h3>
+                  <p class="muted-text">Breakdown by current order status</p>
+                </div>
+              </div>
+              <div class="chart-stage donut-stage">
+                <canvas id="orderStatusCanvas"></canvas>
+                <div id="orderStatusFallback" class="svg-chart-fallback" hidden></div>
+              </div>
+              <div id="statusLegend" class="mini-legend"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-lower-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Recent Orders</h3>
+                  <p class="muted-text">Latest customer purchases awaiting or completed</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-jump-section="orders">
+                  View all <i class="ri-arrow-right-line"></i>
+                </button>
+              </div>
+              <div id="recentOrdersTableWrap" class="table-responsive"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Best-Selling Products</h3>
+                  <p class="muted-text">Top performing pieces by units sold &amp; revenue</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-jump-section="products">
+                  Catalog <i class="ri-arrow-right-line"></i>
+                </button>
+              </div>
+              <div id="bestSellersList" class="best-sellers-grid"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION: PRODUCTS -->
+        <section id="section-products" class="admin-section" hidden>
+          <div class="section-toolbar card">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap">
+                <i class="ri-search-line"></i>
+                <input type="search" id="productSearchInput" placeholder="Search name, category, or ID..." />
+              </div>
+              <select id="productCategoryFilter" class="select-input">
+                <option value="all">All Categories</option>
+              </select>
+              <select id="productStockFilter" class="select-input">
+                <option value="all">All Statuses</option>
+                <option value="active">Active Only</option>
+                <option value="in_stock">Healthy Stock (&gt;5)</option>
+                <option value="low_stock">Low Stock (1–5)</option>
+                <option value="out_of_stock">Out of Stock (0)</option>
+                <option value="hidden">Hidden on Store</option>
+              </select>
+              <select id="productSortSelect" class="select-input">
+                <option value="id_asc">Sort: Default</option>
+                <option value="newest">Newest First</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="stock_asc">Stock: Low to High</option>
+                <option value="name_asc">Name: A to Z</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <div class="view-toggle" role="group" aria-label="View mode">
+                <button type="button" id="productsTableModeBtn" class="toggle-btn active" title="Table view">
+                  <i class="ri-list-check"></i>
+                </button>
+                <button type="button" id="productsGridModeBtn" class="toggle-btn" title="Card preview view">
+                  <i class="ri-layout-grid-line"></i>
+                </button>
+              </div>
+              <button type="button" id="addProductBtn" class="btn btn-primary">
+                <i class="ri-add-line"></i> Add Product
+              </button>
+            </div>
+          </div>
+
+          <div id="productsContent" class="card"></div>
+          <div id="productsPagination" class="pagination-bar"></div>
+        </section>
+
+        <!-- SECTION: CATEGORIES -->
+        <section id="section-categories" class="admin-section" hidden>
+          <div class="section-toolbar card">
+            <div>
+              <h3 class="toolbar-title">Collection Categories</h3>
+              <p class="muted-text">Categories stay synchronized with the product catalog dropdown and storefront.</p>
+            </div>
+            <button type="button" id="addCategoryBtn" class="btn btn-primary">
+              <i class="ri-add-line"></i> Add Category
+            </button>
+          </div>
+          <div id="categoriesGrid" class="categories-card-grid"></div>
+        </section>
+
+        <!-- SECTION: INVENTORY -->
+        <section id="section-inventory" class="admin-section" hidden>
+          <div id="inventorySummaryGrid" class="mini-kpi-grid"></div>
+          <div class="section-toolbar card">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap">
+                <i class="ri-search-line"></i>
+                <input type="search" id="inventorySearchInput" placeholder="Search SKU or category..." />
+              </div>
+              <select id="inventoryFilterSelect" class="select-input">
+                <option value="all">All Inventory</option>
+                <option value="low">Low Stock (1–5)</option>
+                <option value="out">Out of Stock (0)</option>
+                <option value="healthy">Healthy (&gt;5)</option>
+              </select>
+            </div>
+            <button type="button" id="refreshInventoryBtn" class="btn btn-outline">
+              <i class="ri-refresh-line"></i> Refresh Stock
+            </button>
+          </div>
+          <div id="inventoryTableWrap" class="card"></div>
+        </section>
+
+        <!-- SECTION: ORDERS -->
+        <section id="section-orders" class="admin-section" hidden>
+          <div class="section-toolbar card">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap">
+                <i class="ri-search-line"></i>
+                <input type="search" id="orderSearchInput" placeholder="Order #, customer name, email, or phone..." />
+              </div>
+              <select id="orderStatusFilter" class="select-input">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Placed">Placed</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <select id="orderPaymentFilter" class="select-input">
+                <option value="all">All Payment Methods</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Credit/Debit Card">Credit/Debit Card</option>
+                <option value="unspecified">Not Specified</option>
+              </select>
+            </div>
+            <button type="button" id="refreshOrdersBtn" class="btn btn-outline">
+              <i class="ri-refresh-line"></i> Refresh Orders
+            </button>
+          </div>
+          <div id="ordersTableWrap" class="card"></div>
+          <div id="ordersPagination" class="pagination-bar"></div>
+        </section>
+
+        <!-- SECTION: CUSTOMERS -->
+        <section id="section-customers" class="admin-section" hidden>
+          <div class="section-toolbar card">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap">
+                <i class="ri-search-line"></i>
+                <input type="search" id="customerSearchInput" placeholder="Search customer name, email, or mobile..." />
+              </div>
+              <select id="customerStatusFilter" class="select-input">
+                <option value="all">All Accounts</option>
+                <option value="Active">Active</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+            <button type="button" id="refreshCustomersBtn" class="btn btn-outline">
+              <i class="ri-refresh-line"></i> Refresh Customers
+            </button>
+          </div>
+          <div id="customersTableWrap" class="card"></div>
+          <div id="customersPagination" class="pagination-bar"></div>
+        </section>
+
+        <!-- SECTION: CONTACT MESSAGES -->
+        <section id="section-messages" class="admin-section" hidden>
+          <div class="section-toolbar card">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap">
+                <i class="ri-search-line"></i>
+                <input type="search" id="messageSearchInput" placeholder="Search sender, subject, or content..." />
+              </div>
+              <select id="messageStatusFilter" class="select-input">
+                <option value="all">All Inquiries</option>
+                <option value="Unread">Unread</option>
+                <option value="Read">Read</option>
+                <option value="Replied">Replied</option>
+              </select>
+            </div>
+            <button type="button" id="refreshMessagesBtn" class="btn btn-outline">
+              <i class="ri-refresh-line"></i> Refresh Inbox
+            </button>
+          </div>
+          <div id="messagesWrap" class="card"></div>
+        </section>
+
+        <!-- SECTION: NEWSLETTER SUBSCRIBERS -->
+        <section id="section-subscribers" class="admin-section" hidden>
+          <div class="section-toolbar card">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap">
+                <i class="ri-search-line"></i>
+                <input type="search" id="subscriberSearchInput" placeholder="Filter by email address..." />
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" id="exportSubscribersBtn" class="btn btn-outline">
+                <i class="ri-download-2-line"></i> Export CSV
+              </button>
+              <button type="button" id="addSubscriberBtn" class="btn btn-primary">
+                <i class="ri-add-line"></i> Add Subscriber
+              </button>
+            </div>
+          </div>
+          <div id="subscribersWrap" class="card"></div>
+        </section>
+
+        <!-- SECTION: ADMIN PROFILE -->
+        <section id="section-profile" class="admin-section" hidden>
+          <div class="profile-settings-grid">
+            <article class="card">
+              <div class="profile-hero-row">
+                <span id="profileLargeInitials" class="avatar-circle large">MA</span>
+                <div>
+                  <h2 id="profileDisplayName">Mahin Admin</h2>
+                  <p id="profileDisplayRole" class="muted-text">Store Administrator</p>
+                  <p id="profileMetaTimes" class="small-meta"></p>
+                </div>
+              </div>
+              <form id="adminProfileInfoForm" class="stack-form">
+                <div class="field-group">
+                  <label for="adminProfileName">Full Name</label>
+                  <input type="text" id="adminProfileName" required />
+                </div>
+                <div class="field-group">
+                  <label for="adminProfileEmail">Administrator Email</label>
+                  <input type="email" id="adminProfileEmail" required />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="ri-save-3-line"></i> Update Profile
+                </button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Security &amp; Password</h3>
+                  <p class="muted-text">Update your sign-in credentials. Minimum 8 characters.</p>
+                </div>
+              </div>
+              <form id="adminPasswordForm" class="stack-form">
+                <div class="field-group">
+                  <label for="adminCurrentPassword">Current Password</label>
+                  <input type="password" id="adminCurrentPassword" required />
+                </div>
+                <div class="field-group">
+                  <label for="adminNewPassword">New Password</label>
+                  <input type="password" id="adminNewPassword" minlength="8" required />
+                </div>
+                <div class="field-group">
+                  <label for="adminConfirmPassword">Confirm New Password</label>
+                  <input type="password" id="adminConfirmPassword" minlength="8" required />
+                </div>
+                <button type="submit" class="btn btn-outline">
+                  <i class="ri-key-2-line"></i> Change Password
+                </button>
+              </form>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Shell -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div id="modalDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button type="button" id="modalCloseBtn" class="icon-btn" aria-label="Close modal">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - LuxuryJewels</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-card{max-width:520px;margin:70px auto;padding:35px;background:#fff;border-radius:14px;box-shadow:0 5px 20px rgba(0,0,0,.15)}
+    .profile-card h1{color:#b8860b;text-align:center}.profile-card label{display:block;margin:14px 0 6px;font-weight:bold}.profile-card input{width:100%;padding:11px;border:1px solid #ccc;border-radius:6px}.profile-card button{margin-top:20px;background:#171717;color:#fff;border:0;border-radius:6px;padding:12px 20px;cursor:pointer}.profile-card button:hover{background:#b8860b}
+    .profile-actions{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .logout-btn{background:#f5f2ea!important;color:#333!important;border:1px solid #d4af37!important}
+    .orders-section{max-width:860px;margin:0 auto 70px;padding:28px;background:#fff;border-radius:14px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+    .orders-section h2{color:#b8860b;margin-top:0}
+    .order-item-card{border:1px solid #eee;border-radius:10px;padding:16px;margin-bottom:14px}
+    .order-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+    .order-status{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:#f7f1df;color:#8a6112}
+    .order-status.Delivered{background:#e8f3ec;color:#206a42}.order-status.Cancelled{background:#f9eaeb;color:#9a2d36}.order-status.Shipped{background:#eaf0f8;color:#29538a}
+  </style>
+</head>
+<body>
+  <header></header>
+  <main>
+    <section class="profile-card">
+      <h1>My Profile</h1>
+      <form id="profileForm">
+        <label for="profileFullName">Full Name</label><input id="profileFullName" required>
+        <label for="profileMobile">Mobile Number</label><input id="profileMobile" type="tel" required>
+        <label for="profileEmail">Email</label><input id="profileEmail" type="email" required>
+        <label for="profilePassword">New Password <small>(leave blank to keep current password)</small></label><input id="profilePassword" type="password" minlength="6">
+        <div class="profile-actions">
+          <button type="submit">Save Changes</button>
+          <button type="button" id="customerLogoutBtn" class="logout-btn">Logout</button>
+        </div>
+      </form>
+    </section>
+    <section class="orders-section">
+      <h2>My Orders</h2>
+      <div id="customerOrders"><p>Loading orders...</p></div>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="app.js"></script>
+</body>
+</html>

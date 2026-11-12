@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - LuxuryJewels</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== Global Reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #1a1a1a, #0d0d0d);
+            color: #fff;
+        }
+
+        /* ===== Header ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #d4af37;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #f5f5f5;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+        /* ===== Signup Form Container ===== */
+        .form-container {
+            max-width: 420px;
+            margin: 70px auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #555;
+            outline: none;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #d4af37;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4af37, #c79b2b);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212,175,55,0.4);
+        }
+
+        .form-container p {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            color: #bbb;
+        }
+
+        .form-container a {
+            color: #d4af37;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .form-container a:hover {
+            text-decoration: underline;
+        }
+
+        #passwordStrength {
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* ===== Animation ===== */
+        @keyframes fadeInUp {
+            0% {opacity: 0; transform: translateY(30px);}
+            100% {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">LuxuryJewels</div>
+        <nav>
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cart.html">🛒</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Signup Form -->
+    <div class="form-container">
+        <h2>Sign Up</h2>
+        <form id="signupForm">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+                <small class="error-message"></small>
+            </div>
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="signupMobile" placeholder="Enter your mobile number" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                <small class="error-message"></small>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="signupPassword" placeholder="Create a password" required>
+                <small class="error-message"></small>
+                <p id="passwordStrength"></p>
+            </div>
+            <button type="submit" class="btn">Sign Up</button>
+            <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+        </form>
+        <form id="loginForm" hidden>
+            <div class="input-group"><label>Email</label><input type="email" id="loginEmail" placeholder="Enter your email" required></div>
+            <div class="input-group"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter your password" required></div>
+            <button type="submit" class="btn">Login</button>
+            <p>Need an account? <a href="#" id="showSignup">Sign Up</a></p>
+        </form>
+    </div>
+
+    <script>
+        // Password Strength Checker
+        const passwordInput = document.getElementById("signupPassword");
+        const strengthText = document.getElementById("passwordStrength");
+
+        passwordInput?.addEventListener("input", function () {
+            let value = passwordInput.value;
+            if (value.length < 6) {
+                strengthText.textContent = "Weak 🔴";
+                strengthText.style.color = "red";
+            } else if (value.length < 10) {
+                strengthText.textContent = "Medium 🟡";
+                strengthText.style.color = "orange";
+            } else {
+                strengthText.textContent = "Strong 🟢";
+                strengthText.style.color = "limegreen";
+            }
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
